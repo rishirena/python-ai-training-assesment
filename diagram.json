@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 9.6,
+      "left": -100.76,
+      "attrs": { "env": "micropython-20231005-v1.21.0" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 54, "left": 90.2, "attrs": { "color": "orange" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 54,
+      "left": 42.2,
+      "attrs": { "color": "limegreen" }
+    },
+    { "type": "wokwi-led", "id": "led3", "top": 54, "left": 138.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 148.8,
+      "left": 37.85,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 148.8,
+      "left": 85.85,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 148.8,
+      "left": 133.85,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 95.4,
+      "left": -179.4,
+      "rotate": 90,
+      "attrs": { "color": "red", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "r2:1", "led1:A", "orange", [ "h0", "v-28.8" ] ],
+    [ "led3:A", "r3:1", "red", [ "v0" ] ],
+    [ "led2:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:4", "green", [ "h-28.8", "v-30" ] ],
+    [ "r2:2", "esp:5", "orange", [ "h0", "v18", "h-67.2", "v-76.8" ] ],
+    [ "r3:2", "esp:2", "red", [ "h0", "v27.6", "h-134.4", "v-38.4" ] ],
+    [ "btn1:2.r", "esp:15", "green", [ "v77", "h172.6", "v-38.4" ] ],
+    [ "btn1:1.l", "esp:GND.1", "green", [ "v-9.6", "h28.8", "v86.4" ] ],
+    [ "led3:C", "led1:C", "gray", [ "v9.6", "h-47.6" ] ],
+    [ "led2:C", "led1:C", "gray", [ "v9.6", "h48.4", "v-9.6" ] ],
+    [ "esp:GND.3", "led2:C", "gray", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
